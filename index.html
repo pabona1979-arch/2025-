@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 7 Chemistry Lab</title>
+<style>
+:root{--ink:#183047;--blue:#168aad;--pale:#eaf6fb;--gold:#f4b942}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#eaf6fb,#f7fbff);color:var(--ink)}
+main{max-width:980px;margin:auto;padding:20px}.hero{background:#12344a;color:white;padding:22px;border-radius:18px}
+h1{margin:0 0 8px;font-size:28px}.sub{opacity:.9}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+button{border:0;border-radius:10px;padding:11px 15px;background:#d8eaf2;color:#12344a;font-weight:bold;cursor:pointer}
+button.active,button.primary{background:var(--blue);color:white}
+.panel{background:white;border-radius:16px;padding:18px;box-shadow:0 5px 18px #12344a12;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{font-weight:bold;display:block;margin:10px 0 6px}input[type=range]{width:100%;accent-color:var(--blue)}
+.readout{font-size:25px;font-weight:bold;color:#087e9b;margin:8px 0}
+.balance{height:180px;position:relative;display:flex;align-items:end;justify-content:center}
+.base{height:14px;width:190px;background:#526b7a;border-radius:8px;position:absolute;bottom:10px}
+.stem{width:12px;height:115px;background:#8da6b4;position:absolute;bottom:24px}
+.beam{height:9px;width:250px;background:#526b7a;position:absolute;bottom:132px;border-radius:8px}
+.pan{position:absolute;bottom:64px;width:90px;height:38px;border:4px solid #8da6b4;border-top:0;border-radius:0 0 45px 45px;text-align:center;font-size:12px;padding-top:8px;background:#f4fbff}
+.pan.left{left:calc(50% - 150px)}.pan.right{right:calc(50% - 150px)}
+.weight{position:absolute;bottom:103px;width:32px;height:28px;border-radius:5px 5px 10px 10px;background:var(--gold);border:2px solid #c78b18}
+.weight.left{left:calc(50% - 135px)}.weight.right{right:calc(50% - 135px)}
+.cylinders{display:flex;justify-content:space-around;gap:18px;flex-wrap:wrap;align-items:end;padding:12px}
+.cyl-wrap{text-align:center;min-width:115px}.cyl{height:230px;width:82px;border:4px solid #7695a6;border-top:0;border-radius:0 0 18px 18px;position:relative;margin:8px auto;background:repeating-linear-gradient(to bottom,transparent 0 19px,#9db5c2 20px,#9db5c2 21px);overflow:hidden}
+.liquid{position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(#56c8e8aa,#168aadbb);border-top:3px solid #087e9b}
+.meniscus{position:absolute;left:0;width:100%;height:8px;border-bottom:2px solid #087e9b;border-radius:50%;top:-4px}
+.scale{position:absolute;left:5px;top:5px;font-size:10px;color:#526b7a;line-height:20px}
+.note{background:#fff7df;border-left:4px solid var(--gold);padding:12px;border-radius:8px}
+.feedback{font-weight:bold;min-height:24px;margin-top:10px}
+small{color:#557080}footer{text-align:center;color:#607987;padding:12px}
+</style>
+</head>
+<body><main>
+<div class="hero"><h1>🧪 Grade 7 Chemistry Lab</h1><div class="sub">Explore measuring mass and measuring liquid volume.</div></div>
+<div class="tabs">
+<button class="active" id="tabMass" onclick="show('mass')">Question 5 · Mass</button>
+<button id="tabVolume" onclick="show('volume')">Question 6 · Volume</button>
+<button id="tabQuiz" onclick="show('quiz')">Practice challenge</button>
+</div>
+<section id="mass" class="panel">
+<h2>⚖️ Virtual balance</h2>
+<p>A balance is used to measure the <b>mass</b> of an object. Change the mass to see the reading.</p>
+<div class="balance"><div class="stem"></div><div class="beam"></div><div class="pan left">Object</div><div class="pan right">Weights</div><div class="weight left"></div><div class="weight right"></div><div class="base"></div></div>
+<label for="massSlider">Object mass: <span id="massNum">50</span> g</label>
+<input id="massSlider" type="range" min="0" max="200" value="50" oninput="massNum.textContent=this.value;massResult.textContent=this.value+' g'">
+<div class="readout" id="massResult">50 g</div>
+<div class="note"><b>Remember:</b> Mass is commonly measured in grams (g) or kilograms (kg). Place the object on the balance and read the scale.</div>
+</section>
+<section id="volume" class="panel" hidden>
+<h2>🧫 Graduated cylinders</h2>
+<p>Move the sliders to change the liquid level. Read the volume at the <b>bottom of the meniscus</b>, at eye level.</p>
+<div class="grid">
+<div><label>Cylinder A</label><input type="range" min="0" max="100" value="40" oninput="setCylinder(0,this.value)"><div class="readout" id="v0">40 mL</div></div>
+<div><label>Cylinder B</label><input type="range" min="0" max="100" value="65" oninput="setCylinder(1,this.value)"><div class="readout" id="v1">65 mL</div></div>
+<div><label>Cylinder C</label><input type="range" min="0" max="100" value="25" oninput="setCylinder(2,this.value)"><div class="readout" id="v2">25 mL</div></div>
+</div>
+<div class="cylinders">
+<div class="cyl-wrap"><b>A</b><div class="cyl"><div class="scale">100<br>90<br>80<br>70<br>60<br>50<br>40<br>30<br>20<br>10</div><div class="liquid" id="liq0" style="height:40%"><div class="meniscus"></div></div></div><small>0–100 mL</small></div>
+<div class="cyl-wrap"><b>B</b><div class="cyl"><div class="scale">100<br>90<br>80<br>70<br>60<br>50<br>40<br>30<br>20<br>10</div><div class="liquid" id="liq1" style="height:65%"><div class="meniscus"></div></div></div><small>0–100 mL</small></div>
+<div class="cyl-wrap"><b>C</b><div class="cyl"><div class="scale">100<br>90<br>80<br>70<br>60<br>50<br>40<br>30<br>20<br>10</div><div class="liquid" id="liq2" style="height:25%"><div class="meniscus"></div></div></div><small>0–100 mL</small></div>
+</div>
+<div class="note"><b>Reading tip:</b> Keep your eyes level with the liquid surface. For water, read the bottom of its curved surface (meniscus). Volume is measured in millilitres (mL).</div>
+</section>
+<section id="quiz" class="panel" hidden>
+<h2>🏆 Chemistry mini challenge</h2>
+<p id="question">A graduated cylinder shows 35 mL. What is the volume?</p>
+<div class="grid"><button onclick="answer(25)">25 mL</button><button onclick="answer(35)">35 mL</button><button onclick="answer(50)">50 mL</button></div>
+<div class="feedback" id="feedback"></div>
+<button class="primary" onclick="nextQ()">Next question →</button>
+</section>
+<footer>Grade 7 • Learn by observing • Always follow your teacher's lab safety rules.</footer>
+</main>
+<script>
+function show(id){['mass','volume','quiz'].forEach(x=>document.getElementById(x).hidden=x!==id);['Mass','Volume','Quiz'].forEach(x=>document.getElementById('tab'+x).classList.toggle('active',x.toLowerCase()===id))}
+function setCylinder(i,v){document.getElementById('v'+i).textContent=v+' mL';document.getElementById('liq'+i).style.height=v+'%'}
+let q=0;const qs=[{t:'A graduated cylinder shows 35 mL. What is the volume?',a:35,o:[25,35,50]},{t:'Which unit is commonly used for liquid volume?',a: 'mL',o:['g','mL','kg']},{t:'Where should you read the water meniscus?',a:'At the bottom',o:['At the top','At the bottom','From above']}];
+function answer(v){document.getElementById('feedback').textContent=v===qs[q].a?'✅ Correct! Great work.':'❌ Try again. Read the question carefully.'}
+function nextQ(){q=(q+1)%qs.length;let x=qs[q];document.getElementById('question').textContent=x.t;let b=document.querySelectorAll('#quiz .grid button');b.forEach((el,i)=>{el.textContent=x.o[i];el.onclick=()=>answer(x.o[i])});document.getElementById('feedback').textContent=''}
+document.querySelectorAll('#quiz .grid button').forEach((el,i)=>el.onclick=()=>answer(qs[0].o[i]));
+</script></body></html>
